@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.0.0)
-project(OpenGL-IMGui-Docking-CMake-Template VERSION 0.0.1)
+cmake_minimum_required(VERSION 3.17)
+project(application VERSION 0.0.1)
 
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DFLAC__NO_DLL")
@@ -23,9 +23,9 @@ include_directories(include)
 
 
 
-#target_link_options(OpenGL-IMGui-Docking-CMake-Template -mwindows)
+#target_link_options(application -mwindows)
 file(GLOB_RECURSE SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
-add_executable(OpenGL-IMGui-Docking-CMake-Template ${SOURCES})
+add_executable(application ${SOURCES})
 
 
 find_package(OpenGL REQUIRED)
@@ -35,9 +35,11 @@ include_directories(${OpenCV_INCLUDE_DIRS})
 # add libs you need
 #set(OpenCV_LIBS opencv_core opencv_imgproc opencv_highgui opencv_imgcodecs)
 
-target_link_libraries(OpenGL-IMGui-Docking-CMake-Template PRIVATE ${OPENGL_gl_LIBRARY})
-target_link_libraries(OpenGL-IMGui-Docking-CMake-Template PRIVATE glfw3)
-target_link_libraries(OpenGL-IMGui-Docking-CMake-Template PRIVATE ${OpenCV_LIBS} "-static")
+find_library(glfw3 PATHS ${CMAKE_CURRENT_SOURCE_DIR}/libs/glfw/ DOC "Path to glfw3 library")
+
+target_link_libraries(application PRIVATE ${OPENGL_gl_LIBRARY})
+target_link_libraries(application PRIVATE glfw3)
+target_link_libraries(application PRIVATE ${OpenCV_LIBS} "-static")
 file(COPY resources DESTINATION /)
 
 

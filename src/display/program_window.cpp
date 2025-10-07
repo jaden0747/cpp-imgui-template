@@ -40,6 +40,7 @@ void ProgramWindow::LoadContent() {
     //io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;           // Enable Docking
     io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;         // Enable Multi-Viewport / Platform Windows
+    io.Fonts->AddFontFromFileTTF("C:/Users/jaden/AppData/Local/Microsoft/Windows/Fonts/ComicMonoNF-Regular.ttf", 36.0f);
     //io.ConfigViewportsNoAutoMerge = true;
     //io.ConfigViewportsNoTaskBarIcon = true;
 
@@ -57,7 +58,7 @@ void ProgramWindow::LoadContent() {
     0.5f,  0.5f, 0.0f,  // top right
     0.5f, -0.5f, 0.0f,  // bottom right
     -0.5f, -0.5f, 0.0f,  // bottom left
-    -0.5f,  0.5f, 0.0f   // top left 
+    -0.5f,  0.5f, 0.0f   // top left
     };
 
     // Indices for rendering the above square
