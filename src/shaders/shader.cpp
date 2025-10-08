@@ -19,7 +19,7 @@ void Shader::ReloadFromFile() {
         // Unload current shader
         this->Unload();
 
-        // Load new shader using the same files, however, the fragment file 
+        // Load new shader using the same files, however, the fragment file
         // will contain new code this time
         Shader s = Shader::LoadShader(this->vertexFile, this->fragmentFile);
 
@@ -65,7 +65,7 @@ bool Shader::LinkProgram(unsigned int programID, char(&infoLog)[512]) {
 }
 
 Shader Shader::LoadShader(std::string fileVertexShader, std::string fileFragmentShader) {
-    // Bool for checking if at any point during loading it failed 
+    // Bool for checking if at any point during loading it failed
     bool anyError = false;
 
     // Reads the code from the shader files

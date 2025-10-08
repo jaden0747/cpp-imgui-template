@@ -21,7 +21,8 @@ include_directories(libs/implot)
 include_directories(libs/glfw)
 include_directories(include)
 
-
+add_subdirectory(thirdparty/spdlog)
+include_directories(thirdparty/spdlog/include)
 
 #target_link_options(application -mwindows)
 file(GLOB_RECURSE SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
@@ -35,10 +36,8 @@ include_directories(${OpenCV_INCLUDE_DIRS})
 # add libs you need
 #set(OpenCV_LIBS opencv_core opencv_imgproc opencv_highgui opencv_imgcodecs)
 
-find_library(glfw3 PATHS ${CMAKE_CURRENT_SOURCE_DIR}/libs/glfw/ DOC "Path to glfw3 library")
-
 target_link_libraries(application PRIVATE ${OPENGL_gl_LIBRARY})
-target_link_libraries(application PRIVATE glfw3)
+target_link_libraries(application PRIVATE glfw3 spdlog)
 target_link_libraries(application PRIVATE ${OpenCV_LIBS} "-static")
 file(COPY resources DESTINATION /)
 
