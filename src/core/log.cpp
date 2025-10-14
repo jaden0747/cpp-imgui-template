@@ -1,7 +1,7 @@
 
+#include "log/log.h"
 #include <spdlog/sinks/basic_file_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
-#include "log/log.h"
 
 std::shared_ptr<spdlog::logger> Log::s_core_logger_;
 std::shared_ptr<spdlog::logger> Log::s_client_logger_;
@@ -9,7 +9,7 @@ std::shared_ptr<spdlog::logger> Log::s_client_logger_;
 void Log::init()
 {
     std::vector<spdlog::sink_ptr> logSinks;
-    auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+    auto                          console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
     console_sink->set_color_mode(spdlog::color_mode::always);
     logSinks.emplace_back(console_sink);
     // logSinks.emplace_back(std::make_shared<spdlog::sinks::basic_file_sink_mt>("Hazel.log", true));

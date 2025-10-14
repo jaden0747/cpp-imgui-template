@@ -1,11 +1,11 @@
 #pragma once
-#include <string>
-#include <iostream>
-#include <fstream>
-#include <ctime>
-#include <sys/types.h>
-#include <sys/stat.h>
 #include <cerrno>
+#include <ctime>
+#include <fstream>
+#include <iostream>
+#include <string>
+#include <sys/stat.h>
+#include <sys/types.h>
 using namespace std;
 
 bool ReadFile(std::string file, std::string& fileContents, bool addLineTerminator = false);

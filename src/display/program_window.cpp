@@ -2,19 +2,23 @@
 #include "shaders/shader.hpp"
 #include <iostream>
 
+#include "log/log.h"
+
 // Template stuff
-Shader s;
+Shader       s;
 unsigned int VAO;
 unsigned int VBO;
 unsigned int EBO;
 
 // Called whenever the window or framebuffer's size is changed
-void FramebufferSizeCallback(GLFWwindow* window, int width, int height) {
+void FramebufferSizeCallback(GLFWwindow* window, int width, int height)
+{
     glViewport(0, 0, width, height);
 }
 
 // 1. The first thing that is run when starting the window
-void ProgramWindow::Initialize() {
+void ProgramWindow::Initialize()
+{
     // Set GLFW stuff before window is created
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -23,7 +27,8 @@ void ProgramWindow::Initialize() {
 }
 
 // 2. Run after the window has been created, as well as the OpenGL context
-void ProgramWindow::LoadContent() {
+void ProgramWindow::LoadContent()
+{
     // Set callback
     glfwSetFramebufferSizeCallback(this->windowHandle, FramebufferSizeCallback);
 
@@ -31,40 +36,52 @@ void ProgramWindow::LoadContent() {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImPlot::CreateContext();
-    ImGuiIO& io = ImGui::GetIO(); (void)io;
+    ImGuiIO& io = ImGui::GetIO();
+    (void)io;
 
     // #InverseDerivative
     // Configuration from Docking Branch
 
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;       // Enable Keyboard Controls
-    //io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;           // Enable Docking
-    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;         // Enable Multi-Viewport / Platform Windows
+    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; // Enable Keyboard Controls
+    // io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;   // Enable Docking
+    io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Enable Multi-Viewport / Platform Windows
     io.Fonts->AddFontFromFileTTF("C:/Users/jaden/AppData/Local/Microsoft/Windows/Fonts/ComicMonoNF-Regular.ttf", 36.0f);
-    //io.ConfigViewportsNoAutoMerge = true;
-    //io.ConfigViewportsNoTaskBarIcon = true;
-
+    // io.ConfigViewportsNoAutoMerge = true;
+    // io.ConfigViewportsNoTaskBarIcon = true;
 
     ImGui::StyleColorsDark();
     ImGui_ImplGlfw_InitForOpenGL(this->windowHandle, true);
     ImGui_ImplOpenGL3_Init("#version 330");
-    std::cout << "INFO::IMGUI::SUCCESSFULLY_INITIALIZED" << std::endl;
+    LOG_INFO("INFO::IMGUI::SUCCESSFULLY_INITIALIZED");
 
     // Load the template shader
     s = Shader::LoadShader("resources/shaders/testing.vs", "resources/shaders/testing.fs");
 
     // Vertices needed for a square
     float vertices[] = {
-    0.5f,  0.5f, 0.0f,  // top right
-    0.5f, -0.5f, 0.0f,  // bottom right
-    -0.5f, -0.5f, 0.0f,  // bottom left
-    -0.5f,  0.5f, 0.0f   // top left
+        0.5f,
+        0.5f,
+        0.0f, // top right
+        0.5f,
+        -0.5f,
+        0.0f, // bottom right
+        -0.5f,
+        -0.5f,
+        0.0f, // bottom left
+        -0.5f,
+        0.5f,
+        0.0f // top left
     };
 
     // Indices for rendering the above square
     unsigned int indices[] = {
-        0, 1, 3,   // first triangle
-        1, 2, 3    // second triangle
+        0,
+        1,
+        3, // first triangle
+        1,
+        2,
+        3 // second triangle
     };
 
     // Create Vertex Array object
@@ -90,12 +107,14 @@ void ProgramWindow::LoadContent() {
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 }
 
-void ProgramWindow::Update() {
+void ProgramWindow::Update()
+{
     // Performs hot-reload of shader. Only reloads whenever it has been modified - so not every frame.
     s.ReloadFromFile();
 }
 
-void ProgramWindow::Render() {
+void ProgramWindow::Render()
+{
     // Bind the VAO
     glBindVertexArray(VAO);
 
@@ -116,14 +135,13 @@ void ProgramWindow::Render() {
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
 
     // Draw imgui
-    //ImGui::ShowDemoWindow();
+    // ImGui::ShowDemoWindow();
     ImPlot::ShowDemoWindow();
-    //ShowExampleAppDockSpace();
-    // ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
+    // ShowExampleAppDockSpace();
+    //  ImGui::DockSpaceOverViewport(ImGui::GetMainViewport());
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
-
 
     /**
      * Necessary code below for Docking branch to work
@@ -131,7 +149,8 @@ void ProgramWindow::Render() {
      */
 
     // Update and Render additional Platform Windows
-    // (Platform functions may change the current OpenGL context, so we save/restore it to make it easier to paste this code elsewhere.
+    // (Platform functions may change the current OpenGL context, so we save/restore it to make it easier to paste this
+    // code elsewhere.
     //  For this specific demo app we could also call glfwMakeContextCurrent(window) directly)
     if (ImGuiConfigFlags_ViewportsEnable)
     {
@@ -146,7 +165,8 @@ void ProgramWindow::Render() {
     glfwPollEvents();
 }
 
-void ProgramWindow::Unload() {
+void ProgramWindow::Unload()
+{
     // Destroy imgui
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
