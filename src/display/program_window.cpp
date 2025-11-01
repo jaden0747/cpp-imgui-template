@@ -46,7 +46,11 @@ void ProgramWindow::LoadContent()
     // io.ConfigFlags |= ImGuiConfigFlags_NavEnableGamepad;      // Enable Gamepad Controls
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;   // Enable Docking
     io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable; // Enable Multi-Viewport / Platform Windows
+#ifdef __APPLE__
+    io.Fonts->AddFontFromFileTTF("/Users/phong/Library/Fonts/ComicMonoNF-Regular.ttf", 25.0f);
+#else
     io.Fonts->AddFontFromFileTTF("C:/Users/jaden/AppData/Local/Microsoft/Windows/Fonts/ComicMonoNF-Regular.ttf", 36.0f);
+#endif
     // io.ConfigViewportsNoAutoMerge = true;
     // io.ConfigViewportsNoTaskBarIcon = true;
 

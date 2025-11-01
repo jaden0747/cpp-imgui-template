@@ -40,3 +40,4 @@ cmake-build-debug-tdm-64/
 .idea/
 imgui.ini
 *.log
+*.DS_Store

@@ -79,7 +79,8 @@
 #endif
 #ifdef __APPLE__
 #define GLFW_EXPOSE_NATIVE_COCOA
-#include <GLFW/glfw3native.h>   // for glfwGetCocoaWindow()
+// Local vendored headers place glfw3native.h at root (not in GLFW/). Adjust include accordingly.
+#include <glfw3native.h>   // for glfwGetCocoaWindow()
 #endif
 
 #define GLFW_HAS_WINDOW_TOPMOST       (GLFW_VERSION_MAJOR * 1000 + GLFW_VERSION_MINOR * 100 >= 3200) // 3.2+ GLFW_FLOATING
